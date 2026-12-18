@@ -16,8 +16,11 @@ const items = [
 ];
 
 export function SelectGender() {
+  const gender = (holder) => {
+    holder.target.value;
+  };
   return (
-    <Select items={items}>
+    <Select onValueChange={gender} items={items}>
       <SelectTrigger className="w-full max-w-48">
         <SelectValue />
       </SelectTrigger>

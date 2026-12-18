@@ -7,9 +7,23 @@ import { AccountCreated } from "./BigComponents/AcccountCreated";
 
 export default function Home() {
   const [step, setStep] = useState(1);
-  const handleNext = () => {
+  const [user, setUser] = useState({
+    name: "",
+    password: "",
+    email: "",
+    dateBirth: "",
+    image: "",
+    gender: "",
+    firstName: "",
+    lastName: "",
+  });
+  // const [error, setError] = useState("");
+  const handleNext = (data) => {
     if (step < 4) {
       setStep(step + 1);
+      setUser((prev) => {
+        return { ...prev, data };
+      });
     }
   };
   const handleBack = () => {
@@ -37,6 +51,7 @@ export default function Home() {
       )}
       {step === 4 && (
         <AccountCreated
+          user={user}
           handleNext={handleNext}
           handleBack={handleBack}
           handleStartOver={handleStartOver}
