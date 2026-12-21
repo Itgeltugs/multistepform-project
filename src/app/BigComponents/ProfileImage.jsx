@@ -28,7 +28,9 @@ export const ProfileImage = ({ handleNext, handleBack }) => {
   });
 
   const onSubmit = (data) => {
-    handleNext(data);
+    console.log(data);
+    const testtt = data;
+    handleNext(testtt);
   };
 
   return (

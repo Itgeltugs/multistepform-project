@@ -13,13 +13,13 @@ export const AccountCreated = ({ handleStartOver, user }) => {
         <p>Your registration is complete. All three steps have been saved.</p>
       </div>
       <div className="bg-gray-100 rounded-[6px]">
-        <div className="border-b border-[#E4E1E6] p-[8]">
+        <div className="border-b flex justify-between border-[#E4E1E6] p-[8]">
           <p>Account</p>
           {user.email}
         </div>
-        <div className="border-b border-[#E4E1E6] p-[8]">
+        <div className="border-b flex justify-between border-[#E4E1E6] p-[8]">
           <p>Personal details</p>
-          {user.name}
+          {user.username}
         </div>
         <div className="border-b border-[#E4E1E6] flex justify-between p-[8]">
           <p>Profile image</p>

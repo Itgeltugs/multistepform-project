@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CreateYourAccount from "./BigComponents/CreateYourAccount";
 import { PersonalDetails } from "./BigComponents/PersonalDetails";
 import { ProfileImage } from "./BigComponents/ProfileImage";
@@ -8,7 +8,7 @@ import { AccountCreated } from "./BigComponents/AcccountCreated";
 export default function Home() {
   const [step, setStep] = useState(1);
   const [user, setUser] = useState({
-    name: "",
+    username: "",
     password: "",
     email: "",
     dateBirth: "",
@@ -17,15 +17,26 @@ export default function Home() {
     firstName: "",
     lastName: "",
   });
-  // const [error, setError] = useState("");
-  const handleNext = (data) => {
+
+  const handleNext = (userData) => {
+    console.log("GG", userData);
+
     if (step < 4) {
+      const newUser = { ...user, ...userData };
+      console.log(newUser);
+
       setStep(step + 1);
-      setUser((prev) => {
-        return { ...prev, data };
-      });
+      setUser(newUser);
+
+      localStorage.setItem("user", JSON.stringify(newUser));
     }
   };
+
+  useEffect(() => {
+    const userData = JSON.parse(localStorage.getItem("user"));
+    setUser(userData);
+  });
+
   const handleBack = () => {
     if (step > 1) {
       setStep(step - 1);

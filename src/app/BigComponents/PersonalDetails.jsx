@@ -31,7 +31,8 @@ export const PersonalDetails = ({ handleNext, handleBack }) => {
   });
   const onSubmit = (data) => {
     console.log(data);
-    handleNext(data);
+    const testt = data;
+    handleNext(testt);
   };
   return (
     <div className="border border-[#E4E1E6] rounded-[12px] p-[32] gap-[24] flex flex-col">

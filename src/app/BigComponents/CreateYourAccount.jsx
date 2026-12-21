@@ -29,8 +29,10 @@ export default function CreateYourAccount({ handleNext }) {
     resolver: zodResolver(formSchema),
   });
   function onSubmit(data) {
-    console.log(data);
-    handleNext();
+    const test = data;
+    console.log("DATA", test);
+
+    handleNext(test);
   }
   return (
     <Card className="w-full max-w-sm">
